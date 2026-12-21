@@ -67,7 +67,7 @@ export const business: BusinessConfig = {
     asset: 'caftan',
     poster: '/brand/caftan-poster.webp',
     posterSrcSet: '/brand/caftan-poster-640.webp 640w, /brand/caftan-poster.webp 920w',
-    materialColor: '#5C1024',
+    materialColor: '#4A0510',
     trimColor: '#D4AF6A',
     labels: ['CAFTAN · 3D', 'RABAT · 360°'],
   },

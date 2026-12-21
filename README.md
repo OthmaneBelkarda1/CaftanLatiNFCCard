@@ -6,7 +6,7 @@ Site statique d'une seule page (React · TypeScript · Vite · Tailwind CSS 4 ·
 | | |
 |---|---|
 | Identité | Bordeaux & or : velours profond, fils d'or, ivoire. Titres en Cormorant Garamond, interface en Manrope / Inter |
-| Pièce 3D | Caftan sur mannequin, procédural (0 octet de modèle) : brocart à étoiles dorées, boutons, ceinture (mdamma), broderies. Il tourne et suit le doigt ou la souris |
+| Pièce 3D | Caftan en velours rouge sur mannequin, procédural (0 octet de modèle) : broderies d’or en relief peintes en code (arabesques), boutons (aakad), ceinture tissée (mdamma), col en V, collier de perles rouges. Il tourne et suit le doigt ou la souris |
 | Contenu | Animation 3D + profil et actions (Enregistrer le contact, Appeler, WhatsApp, Itinéraire, Instagram) · carte de visite · services · localisation Google Maps |
 
 ---
