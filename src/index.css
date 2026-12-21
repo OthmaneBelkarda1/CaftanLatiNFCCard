@@ -1,0 +1,244 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+
+/*
+ * Brand tokens. Values are overridden at runtime from src/config/business.ts
+ * (see applyTheme in main.tsx), so every utility below follows the client palette.
+ */
+@theme {
+  --color-midnight: #100709;
+  --color-navy: #1e0d13;
+  --color-accent: #c9a45c;
+  --color-ice: #efdcae;
+  --color-pearl: #f8f2ec;
+  --color-royal: #8a2b3e;
+  --color-brand-ink: #1a0c11;
+  --color-ink: #1c1216;
+  --color-muted: #69645b;
+  --color-line: #e6e0d4;
+
+  --font-display: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-logo: 'Cormorant Garamond', 'Times New Roman', ui-serif, Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-pearl font-sans text-ink antialiased;
+    overflow-x: clip;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  #root {
+    overflow-x: clip;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-ice) 45%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ice);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Small uppercase label with a fine rule — editorial section marker. */
+  .eyebrow {
+    @apply font-display text-[11px] font-semibold tracking-[0.22em] uppercase;
+  }
+
+  .container-x {
+    @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8;
+  }
+
+  /* Hairline glass panel for dark sections. */
+  .glass-dark {
+    background:
+      radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 60%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-royal) 22%, rgb(255 255 255 / 0.05)), rgb(255 255 255 / 0.02));
+    border: 1px solid rgb(255 255 255 / 0.06);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      0 30px 60px -30px rgb(0 0 0 / 0.8),
+      0 0 50px -20px color-mix(in srgb, var(--color-accent) 45%, transparent);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  /* Pressable surface: subtle scale feedback on touch. */
+  .pressable {
+    transition:
+      transform 0.35s var(--ease-premium),
+      background-color 0.35s var(--ease-premium),
+      border-color 0.35s var(--ease-premium),
+      box-shadow 0.35s var(--ease-premium);
+  }
+  .pressable:active {
+    transform: scale(0.97);
+    transition-duration: 0.08s;
+  }
+
+  /* Fine noise grain to remove banding on dark gradients. */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ── Futuristic layer ─────────────────────────────────────────────────────── */
+
+/* Luminous gradient hairline around a rounded element (border via masked pseudo). */
+.glow-edge {
+  position: relative;
+}
+.glow-edge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--color-ice) 70%, transparent) 0%,
+    rgb(255 255 255 / 0.08) 28%,
+    rgb(255 255 255 / 0.02) 60%,
+    color-mix(in srgb, var(--color-accent) 55%, transparent) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Slow drifting aurora blobs. */
+@keyframes aurora-a {
+  0% { transform: translate3d(-8%, -4%, 0) scale(1); }
+  100% { transform: translate3d(10%, 6%, 0) scale(1.15); }
+}
+@keyframes aurora-b {
+  0% { transform: translate3d(6%, 4%, 0) scale(1.1); }
+  100% { transform: translate3d(-10%, -6%, 0) scale(0.95); }
+}
+
+/* Rotating holographic ring (apply to a square; tilt the parent for perspective). */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.holo-ring {
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    color-mix(in srgb, var(--color-ice) 95%, transparent) 40deg,
+    transparent 110deg,
+    color-mix(in srgb, var(--color-royal) 90%, transparent) 200deg,
+    color-mix(in srgb, var(--color-accent) 90%, transparent) 250deg,
+    transparent 320deg
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+}
+
+/* Horizontal scan line sweeping down a container. */
+@keyframes scan {
+  0% { transform: translateY(-10%); opacity: 0; }
+  12% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translateY(1100%); opacity: 0; }
+}
+
+/* HUD corner brackets: put on an element with position: relative. */
+.hud-corners {
+  --hud: color-mix(in srgb, var(--color-ice) 45%, transparent);
+  background:
+    linear-gradient(var(--hud), var(--hud)) top left / 14px 1px,
+    linear-gradient(var(--hud), var(--hud)) top left / 1px 14px,
+    linear-gradient(var(--hud), var(--hud)) top right / 14px 1px,
+    linear-gradient(var(--hud), var(--hud)) top right / 1px 14px,
+    linear-gradient(var(--hud), var(--hud)) bottom left / 14px 1px,
+    linear-gradient(var(--hud), var(--hud)) bottom left / 1px 14px,
+    linear-gradient(var(--hud), var(--hud)) bottom right / 14px 1px,
+    linear-gradient(var(--hud), var(--hud)) bottom right / 1px 14px;
+  background-repeat: no-repeat;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.9; }
+}
+
+/* Infinite ticker: the track holds two identical copies, so -50% loops seamlessly. */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}

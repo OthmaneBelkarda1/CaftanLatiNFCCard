@@ -1,0 +1,6 @@
+node_modules
+dist
+*.local
+.vercel
+# Original client photos (the site only serves the cropped versions in public/images)
+source-photos
