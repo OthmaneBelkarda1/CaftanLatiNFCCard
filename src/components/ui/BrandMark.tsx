@@ -5,8 +5,8 @@ import { useId } from 'react'
  * seal ring, drawn on a 64×64 grid. The geometry is exported so the PDF card
  * (canvas) draws the very same mark.
  *
- * tone="color" → bordeaux → gold, for light backgrounds.
- * tone="light" → champagne → gold, for dark backgrounds.
+ * tone="color" → raspberry → rose, for light backgrounds.
+ * tone="light" → white → pale pink, for dark backgrounds.
  */
 
 export const MARK_VIEWBOX = '0 0 64 64'
@@ -30,8 +30,8 @@ export const MARK_FILLS: string[] = [
 ]
 
 export const MARK_COLORS = {
-  color: { from: '#8A2B3E', to: '#B8904A' },
-  light: { from: '#F1E3BD', to: '#C6A15B' },
+  color: { from: '#C2185B', to: '#E57FA3' },
+  light: { from: '#FFFFFF', to: '#F8BBD0' },
 }
 
 export default function BrandMark({

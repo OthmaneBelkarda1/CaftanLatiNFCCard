@@ -9,26 +9,21 @@
  * read at build time (see vite.config.ts) to generate `/contact.vcf`.
  */
 
-/** Built-in icons for the service cards (see src/components/ExpertiseSection.tsx). */
+/** Built-in icons for the service cards (see src/components/ServicesSection.tsx). */
 export type ServiceIconId = 'caftan' | 'gallery' | 'calendar' | 'reviews' | 'info' | 'occasion'
 
-/** Built-in 3D hero objects. Add new ones in src/components/three/. */
-export type HeroAssetId = 'caftan' | 'none'
-
 export interface BrandTheme {
-  /** Page background behind the hero (darkest tone). */
-  midnight: string
-  /** Secondary dark tone, used for dark sections and the card. */
-  navy: string
-  /** Primary accent (gold). Decorative: buttons, glows, hairlines. */
-  accent: string
-  /** Light accent (champagne): text and highlights on dark backgrounds. */
-  accentLight: string
-  /** Light section background. */
-  pearl: string
-  /** Deep accent (bronze): accent text on light backgrounds (AA contrast). */
-  royal: string
-  /** Logo ink colour (used on light backgrounds). */
+  /** Page background (very light). */
+  background: string
+  /** Soft tinted background for sections, tiles and icon circles. */
+  soft: string
+  /** Main colour: buttons, icons, accent text (must keep AA contrast on white). */
+  primary: string
+  /** Darker shade of `primary`, for hover and gradients. */
+  primaryDark: string
+  /** Light decorative accent (never used for text). */
+  rose: string
+  /** Text colour for titles and body copy. */
   ink: string
 }
 
@@ -95,20 +90,12 @@ export interface ContactConfig {
   }
 }
 
-export interface ServiceGroup {
-  id: string
-  /** Short label shown on the filter chips. */
-  label: string
-}
-
 export interface ServiceItem {
   id: string
   title: string
   /** Short supporting line. Keep it factual, no invented claims. */
   description: string
   icon: ServiceIconId
-  /** Id of a `ServiceGroup`, used by the filters (only shown with 2+ groups). */
-  group?: string
   /** External link (e.g. an Instagram highlight). Otherwise the card opens WhatsApp. */
   link?: { url: string; label: string }
   /** Prefilled WhatsApp message, used when there is no `link`. */
@@ -135,30 +122,11 @@ export interface BusinessConfig {
   profile: ProfileConfig
   contact: ContactConfig
   theme: BrandTheme
-  hero: {
-    /** Which built-in 3D object to show. */
-    asset: HeroAssetId
-    /**
-     * Static image shown instantly and used when WebGL is unavailable.
-     * Should be a transparent WebP/PNG render of the 3D object.
-     */
-    poster: string
-    /** Optional responsive variants, as an HTML srcset (e.g. "/a-640.webp 640w, /a.webp 920w"). */
-    posterSrcSet?: string
-    /** Main colour of the 3D object (the caftan fabric). */
-    materialColor: string
-    /** Metal colour of the trims (buttons, belt, embroidery). */
-    trimColor: string
-    /** Two short labels printed in the corners of the 3D stage. */
-    labels: [string, string]
-  }
   /** Services section. */
   categories: {
     eyebrow: string
     title: string
     subtitle: string
-    /** Optional filters: shown only with two groups or more. */
-    groups?: ServiceGroup[]
     items: ServiceItem[]
     /** Optional closing card inviting contact on WhatsApp. */
     cta?: { eyebrow: string; title: string; text: string; button: string; whatsappMessage: string }

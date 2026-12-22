@@ -2,7 +2,7 @@ import business from '../config/business'
 import { MARK_COLORS, MARK_FILLS, MARK_STROKES } from '../components/ui/BrandMark'
 
 /**
- * Printable PDF of the business card front (black lacquer card, gold foil).
+ * Printable PDF of the business card front (white card, raspberry and rose).
  *
  * The card is drawn with Canvas 2D in a 400×252 design space (same geometry as
  * the on-screen card), rendered at ~650 dpi, and wrapped in a minimal,
@@ -52,8 +52,8 @@ function fitText(ctx: Ctx, text: string, x: number, y: number, maxWidth: number,
   ctx.fillText(text, x, y)
 }
 
-/** Gold gradient in the card's coordinate space. */
-function gold(ctx: Ctx, x0: number, y0: number, x1: number, y1: number, tone: 'light' | 'color' = 'light') {
+/** Brand gradient (raspberry → rose) in the card's coordinate space. */
+function gold(ctx: Ctx, x0: number, y0: number, x1: number, y1: number, tone: 'light' | 'color' = 'color') {
   const g = ctx.createLinearGradient(x0, y0, x1, y1)
   g.addColorStop(0, MARK_COLORS[tone].from)
   g.addColorStop(1, MARK_COLORS[tone].to)
@@ -99,8 +99,8 @@ function drawNfc(ctx: Ctx, cx: number, cy: number, size: number) {
   ctx.translate(cx - size / 2, cy - size / 2)
   ctx.scale(k, k)
   ctx.globalAlpha = 0.8
-  ctx.strokeStyle = business.theme.accent
-  ctx.fillStyle = business.theme.accent
+  ctx.strokeStyle = business.theme.primary
+  ctx.fillStyle = business.theme.primary
   ctx.lineWidth = 1.7
   ctx.lineCap = 'round'
   ctx.beginPath()
@@ -138,20 +138,17 @@ function rows() {
 export function drawCardFront(ctx: Ctx): CardLink[] {
   const { theme, profile, logo, company } = business
 
-  // Background — black lacquer with a warm glow top-left.
-  const bg = ctx.createLinearGradient(110, -50, 290, 300)
-  bg.addColorStop(0, '#1b1b1f')
-  bg.addColorStop(1, '#0a0a0c')
-  ctx.fillStyle = bg
+  // Background — white with a soft pink glow top-left.
+  ctx.fillStyle = '#ffffff'
   ctx.fillRect(0, 0, W, H)
-  const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 300)
-  glow.addColorStop(0, 'rgba(42,38,31,1)')
-  glow.addColorStop(0.55, 'rgba(42,38,31,0)')
+  const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 320)
+  glow.addColorStop(0, theme.soft)
+  glow.addColorStop(0.6, 'rgba(255,255,255,0)')
   ctx.fillStyle = glow
   ctx.fillRect(0, 0, W, H)
 
-  // Fine gold frame.
-  ctx.strokeStyle = 'rgba(198,161,91,0.32)'
+  // Fine rose frame.
+  ctx.strokeStyle = theme.rose
   ctx.lineWidth = 0.8
   ctx.beginPath()
   ctx.roundRect(18, 11.3, W - 36, H - 22.6, 10)
@@ -169,23 +166,23 @@ export function drawCardFront(ctx: Ctx): CardLink[] {
   ctx.textBaseline = 'alphabetic'
   ctx.textAlign = 'center'
   if (profile.honorific) {
-    ctx.fillStyle = theme.accentLight
+    ctx.fillStyle = theme.primary
     ctx.font = `italic 500 ${0.62 * f}px ${FONT_LOGO}`
     ctx.fillText(profile.honorific, cx, y)
     y += 0.12 * f + f * 0.85
   }
-  ctx.fillStyle = '#ffffff'
+  ctx.fillStyle = theme.ink
   fitText(ctx, logo.wordmark.primary, cx, y, 150, 600, f, FONT_LOGO)
   y += 0.45 * f + 0.38 * f + 2
-  ctx.fillStyle = theme.accentLight
+  ctx.fillStyle = theme.primary
   ctx.font = `600 ${0.38 * f}px ${FONT_UI}`
   spacedText(ctx, logo.wordmark.secondary, cx, y, 0.45 * 0.38 * f)
 
   // Divider.
   const div = ctx.createLinearGradient(0, 53, 0, 199)
-  div.addColorStop(0, 'rgba(198,161,91,0)')
-  div.addColorStop(0.5, theme.accent)
-  div.addColorStop(1, 'rgba(198,161,91,0)')
+  div.addColorStop(0, 'rgba(244,143,177,0)')
+  div.addColorStop(0.5, theme.rose)
+  div.addColorStop(1, 'rgba(244,143,177,0)')
   ctx.fillStyle = div
   ctx.fillRect(184, 53, 0.8, 146)
 
@@ -197,7 +194,7 @@ export function drawCardFront(ctx: Ctx): CardLink[] {
   const blockH = 9 + 15 + list.length * rowH - (rowH - 19)
   y = (H - blockH) / 2 + 8
   ctx.textAlign = 'left'
-  ctx.fillStyle = 'rgba(234,217,174,0.72)'
+  ctx.fillStyle = theme.primary
   ctx.font = `600 8.2px ${FONT_UI}`
   spacedText(ctx, company.eyebrow.toUpperCase(), x0, y, 2.6, 'left')
   y += 15 + 9.5
@@ -209,8 +206,8 @@ export function drawCardFront(ctx: Ctx): CardLink[] {
     ctx.beginPath()
     ctx.arc(x0 + 9, cy, 9, 0, Math.PI * 2)
     ctx.fill()
-    drawIcon(ctx, row.icon, x0 + 9, cy, 10.5, theme.midnight)
-    ctx.fillStyle = 'rgba(255,255,255,0.92)'
+    drawIcon(ctx, row.icon, x0 + 9, cy, 10.5, '#ffffff')
+    ctx.fillStyle = theme.ink
     fitText(ctx, row.text, x0 + 26, cy + 3.9, maxX - x0 - 26, 500, 11.2, FONT_TEXT)
     links.push({ rect: [x0, cy - 11, maxX - x0, 22], uri: row.uri })
   })

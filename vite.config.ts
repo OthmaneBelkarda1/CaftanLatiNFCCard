@@ -47,10 +47,8 @@ function htmlConfigPlugin(): Plugin {
         .replace(/%CANONICAL%/g, origin ? `<link rel="canonical" href="${origin}/" />\n    <meta property="og:url" content="${origin}/" />` : '')
         .replace(/%SEO_TITLE%/g, esc(business.seo.title))
         .replace(/%SEO_DESCRIPTION%/g, esc(business.seo.description))
-        .replace(/%THEME_MIDNIGHT%/g, business.theme.midnight)
+        .replace(/%THEME_SOFT%/g, business.theme.soft)
         .replace(/%COMPANY%/g, esc(business.company.name))
-        .replace(/%HERO_POSTER%/g, business.hero.poster)
-        .replace(/%HERO_SRCSET%/g, business.hero.posterSrcSet ?? '')
     },
   }
 }
@@ -61,7 +59,5 @@ export default defineConfig({
     target: 'es2020',
     cssCodeSplit: true,
     assetsInlineLimit: 2048,
-    // The only large chunk is the lazy three.js scene, loaded after first interaction.
-    chunkSizeWarningLimit: 1000,
   },
 })

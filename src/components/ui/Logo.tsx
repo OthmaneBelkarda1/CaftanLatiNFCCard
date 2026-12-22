@@ -21,8 +21,8 @@ export default function Logo({ tone = 'light', className = '', size = 'md', layo
     return <img src={src} alt={logo.alt} className={`${size === 'sm' ? 'h-7' : 'h-9'} w-auto ${className}`} />
   }
   const light = tone === 'light'
-  const primary = light ? 'text-white' : 'text-brand-ink'
-  const secondary = light ? 'text-ice' : 'text-royal'
+  const primary = light ? 'text-white' : 'text-plum'
+  const secondary = light ? 'text-blush' : 'text-berry'
 
   if (layout === 'stacked') {
     return (

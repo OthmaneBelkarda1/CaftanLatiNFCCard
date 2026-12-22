@@ -9,18 +9,18 @@ import { EASE } from './ui/Reveal'
 
 export function QrBlock({ size = 'md' }: { size?: 'md' | 'lg' }) {
   const { url } = useShare()
-  const qr = useQrCode(url, business.theme.navy)
+  const qr = useQrCode(url, business.theme.ink)
   return (
     <figure className="flex flex-col items-center">
       <div
-        className={`relative grid place-items-center rounded-[22px] bg-white p-4 shadow-[0_20px_40px_-24px_rgba(20,18,14,0.45)] ring-1 ring-navy/[0.06] ${
+        className={`relative grid place-items-center rounded-[22px] bg-white p-4 shadow-[0_20px_40px_-24px_rgba(20,18,14,0.45)] ring-1 ring-line ${
           size === 'lg' ? 'size-[220px]' : 'size-[190px]'
         }`}
       >
         {qr ? (
           <div className="h-full w-full [&>svg]:h-full [&>svg]:w-full" role="img" aria-label="QR code de la carte" dangerouslySetInnerHTML={{ __html: qr }} />
         ) : (
-          <div className="h-full w-full animate-pulse rounded-xl bg-pearl" />
+          <div className="h-full w-full animate-pulse rounded-xl bg-blush" />
         )}
       </div>
       <figcaption className="mt-3 max-w-[240px] truncate text-center text-[12px] text-muted">{url.replace(/^https?:\/\//, '')}</figcaption>
@@ -46,18 +46,18 @@ export function ShareButtons({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
     }
   }
   const base = 'pressable flex h-13 items-center justify-center gap-2 whitespace-nowrap rounded-2xl px-3 text-[14px] font-medium'
-  const secondary = tone === 'light' ? 'border border-line text-navy hover:border-navy/25 bg-white' : 'border border-white/12 text-white hover:border-ice/40'
+  const secondary = tone === 'light' ? 'border border-line text-plum hover:border-rose bg-white' : 'border border-white/20 text-white hover:border-white/50'
   return (
     <div className="grid gap-2.5">
       {canNativeShare && (
-        <button type="button" onClick={share} className={`${base} bg-[linear-gradient(135deg,var(--color-navy),var(--color-midnight))] ring-1 ring-accent/30 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.6)] hover:ring-accent/60 hover:shadow-[0_16px_40px_-12px_var(--color-accent)] font-display font-semibold text-white`}>
-          <Share2 size={17} strokeWidth={1.9} className="text-ice" />
+        <button type="button" onClick={share} className={`${base} bg-[linear-gradient(135deg,var(--color-berry),var(--color-berry-dark))] shadow-[0_12px_28px_-14px_rgba(194,24,91,0.7)] hover:brightness-110 font-display font-semibold text-white`}>
+          <Share2 size={17} strokeWidth={1.9} className="text-white" />
           Partager la carte
         </button>
       )}
       <div className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2">
         <button type="button" onClick={copy} className={`${base} ${secondary}`} aria-live="polite">
-          {copied ? <Check size={17} strokeWidth={2.2} className="text-royal" /> : <Copy size={16} strokeWidth={1.8} />}
+          {copied ? <Check size={17} strokeWidth={2.2} className="text-berry" /> : <Copy size={16} strokeWidth={1.8} />}
           {copied ? 'Lien copié' : 'Copier le lien'}
         </button>
         <button type="button" onClick={downloadPdf} aria-busy={pdfBusy} className={`${base} ${secondary}`}>
@@ -91,7 +91,7 @@ export default function ShareModal({ open, onClose }: { open: boolean; onClose: 
       {open && (
         <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center">
           <m.div
-            className="absolute inset-0 bg-midnight/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-plum/40 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -108,14 +108,14 @@ export default function ShareModal({ open, onClose }: { open: boolean; onClose: 
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: '100%', opacity: 0 }}
             transition={{ duration: 0.55, ease: EASE }}
-            className="pb-safe relative w-full max-w-[440px] rounded-t-[30px] bg-pearl px-5 pt-3 outline-none sm:rounded-[30px] sm:pb-6"
+            className="pb-safe relative w-full max-w-[440px] rounded-t-[30px] bg-cream px-5 pt-3 outline-none sm:rounded-[30px] sm:pb-6"
           >
-            <div aria-hidden className="mx-auto mb-4 h-1 w-10 rounded-full bg-navy/15 sm:hidden" />
+            <div aria-hidden className="mx-auto mb-4 h-1 w-10 rounded-full bg-plum/15 sm:hidden" />
             <div className="flex items-center justify-between">
-              <h2 id="share-title" className="font-logo text-[23px] font-semibold tracking-[-0.005em] text-navy">
+              <h2 id="share-title" className="font-logo text-[23px] font-semibold tracking-[-0.005em] text-plum">
                 Partager la carte
               </h2>
-              <button type="button" onClick={onClose} aria-label="Fermer" className="pressable grid size-10 place-items-center rounded-full bg-white text-navy ring-1 ring-line">
+              <button type="button" onClick={onClose} aria-label="Fermer" className="pressable grid size-10 place-items-center rounded-full bg-white text-plum ring-1 ring-line">
                 <X size={18} strokeWidth={1.9} />
               </button>
             </div>

@@ -68,11 +68,11 @@ export default function StickyContact() {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50"
         >
-          <div className="flex items-center gap-1 rounded-full bg-navy/90 p-1.5 shadow-[0_18px_40px_-14px_rgba(6,6,8,0.65)] ring-1 ring-white/10 backdrop-blur-xl">
+          <div className="flex items-center gap-1 rounded-full bg-white/95 p-1.5 shadow-[0_18px_40px_-14px_rgba(157,18,73,0.45)] ring-1 ring-line backdrop-blur-xl">
             <a
               href={telLink(contact.phone)}
               aria-label={`Appeler le ${contact.phoneDisplay}`}
-              className="pressable grid size-11 place-items-center rounded-full text-white hover:bg-white/10"
+              className="pressable grid size-11 place-items-center rounded-full text-berry hover:bg-blush"
             >
               <Phone size={18} strokeWidth={1.9} />
             </a>
@@ -81,9 +81,9 @@ export default function StickyContact() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Écrire sur WhatsApp"
-              className="pressable flex h-11 items-center gap-2 rounded-full bg-pearl pr-4 pl-3 max-[359px]:pr-3 text-[13.5px] font-semibold text-navy"
+              className="pressable flex h-11 items-center gap-2 rounded-full bg-[linear-gradient(135deg,var(--color-berry),var(--color-berry-dark))] pr-4 pl-3 max-[359px]:pr-3 text-[13.5px] font-semibold text-white"
             >
-              <WhatsAppIcon size={19} className="text-royal" />
+              <WhatsAppIcon size={19} />
               <span className="max-[359px]:sr-only">Contacter</span>
             </a>
           </div>

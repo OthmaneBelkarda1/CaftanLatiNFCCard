@@ -1,13 +1,12 @@
 # Caftan Lati — Carte de visite digitale NFC (Popcard)
 
 Carte de visite NFC de **Caftan Lati, location de caftans à Rabat**, construite sur la même base que la carte de Maître Larbi Lotfi.
-Site statique d'une seule page (React · TypeScript · Vite · Tailwind CSS 4 · Three.js / React Three Fiber · Framer Motion), sans backend, prêt pour Vercel.
+Site statique d'une seule page, simple et léger (React · TypeScript · Vite · Tailwind CSS 4 · Framer Motion), sans 3D, sans backend, prêt pour Vercel.
 
 | | |
 |---|---|
-| Identité | Bordeaux & or : velours profond, fils d'or, ivoire. Titres en Cormorant Garamond, interface en Manrope / Inter |
-| Pièce 3D | Caftan en velours rouge sur mannequin, procédural (0 octet de modèle) : broderies d’or en relief peintes en code (arabesques), boutons (aakad), ceinture tissée (mdamma), col en V, collier de perles rouges. Il tourne et suit le doigt ou la souris |
-| Contenu | Animation 3D + profil et actions (Enregistrer le contact, Appeler, WhatsApp, Itinéraire, Instagram) · carte de visite · services · localisation Google Maps |
+| Identité | Rose poudré & framboise, fond clair. Titres en Cormorant Garamond, interface en Manrope / Inter |
+| Contenu | Emblème + nom + actions (Enregistrer le contact, Appeler, WhatsApp, Itinéraire, Instagram) · services · adresse, itinéraire et numéros |
 
 ---
 
@@ -30,17 +29,14 @@ src/
     business.ts        ← TOUTES les données client (seul fichier à modifier)
     types.ts           ← schéma de configuration (documenté)
   components/
-    PremiumHero.tsx            hero : logo, scène 3D, « Caftan Lati / LOCATION · RABAT », actions
-    HeroVisual.tsx             poster + scène WebGL chargée à la demande, repli, pause hors écran
-    three/CaftanScene.tsx      caftan procédural sur mannequin, brocart, or métallique, éclairage studio
-    InteractiveBusinessCard.tsx  carte CSS 3D : recto laque & or, verso ivoire (emblème + QR)
-    ContactActions.tsx         emblème + « Enregistrer le contact » + Appeler / WhatsApp / Itinéraire / Instagram
+    Hero.tsx                   haut de page : emblème, « Caftan Lati », slogan, actions
+    ContactActions.tsx         « Enregistrer le contact » + Appeler / WhatsApp / Itinéraire / Instagram
     ServicesSection.tsx        cartes de services (WhatsApp ou story Instagram) + carte « Un caftan vous plaît ? »
-    LocationSection.tsx        adresse + itinéraire Google Maps + copier l'adresse
+    LocationSection.tsx        adresse, itinéraire Google Maps, copier l'adresse, numéros
     ShareModal.tsx · StickyContact.tsx
   lib/vcard.ts                 générateur vCard 3.0 (photo incluse au build)
   lib/cardPdf.ts               carte PDF 85,6 × 54 mm (recto), liens cliquables
-scripts/render-assets.mjs      régénère poster 3D / image de partage / icône
+scripts/render-assets.mjs      régénère l'image de partage et l'icône
 ```
 
 ---
@@ -50,7 +46,7 @@ scripts/render-assets.mjs      régénère poster 3D / image de partage / icône
 Source : le profil Instagram [@caftan.lati.location](https://www.instagram.com/caftan.lati.location/) (nom, deux numéros, adresse, lien Google Maps et titres des stories à la une). Tout est dans `src/config/business.ts`.
 
 - **WhatsApp** : premier numéro (`212664689754`), confirmé par le client.
-- **Logo** : aucun logo. L'emblème caftan doré (`src/components/ui/BrandMark.tsx`) sert d'avatar et de marque sur la carte.
+- **Logo** : aucun logo. L'emblème caftan (`src/components/ui/BrandMark.tsx`) sert d'avatar.
 - **Tarifs** : non affichés, à la demande du client.
 - **Services** : les 5 cartes reprennent les stories « Modèles dispo », « Prise de RDV », « Retour clients » et « Infos ».
 - **E-mail, site web** : non renseignés. Ils apparaissent automatiquement dès qu'ils sont ajoutés.
@@ -67,27 +63,25 @@ Tout ce qui est propre au client est dans **`src/config/business.ts`**. Les comp
 | `logo` | Fichiers `src` / `srcOnDark` optionnels. Sinon, logo typographique (sceau + wordmark Cormorant) |
 | `profile` | Civilité (optionnelle), prénom, nom, fonction, `photo` (avatar) et `photoJpeg` (photo de la vCard) |
 | `contact` | Téléphone (E.164 + affichage), 2e numéro (`phone2`), WhatsApp, et en option e-mail, site, adresse, lien Google Maps (`mapsUrl`) |
-| `theme` | Palette (midnight, navy, accent or, accentLight champagne, pearl ivoire, royal bordeaux, ink) appliquée partout, y compris à l'éclairage 3D |
-| `hero` | Objet 3D (`'caftan'` ou `'none'`), poster, couleur du tissu (`materialColor`) et des ornements (`trimColor`), libellés du décor |
-| `categories` | Services : titre, description, icône, lien (Instagram) ou message WhatsApp ; filtres optionnels (`groups`) ; carte finale `cta` |
-| `office` | Photo de la boutique (optionnelle, section localisation) |
+| `theme` | Palette : `background` (fond), `soft` (rose pâle), `primary` (framboise : boutons, icônes), `primaryDark`, `rose` (décor), `ink` (texte) |
+| `categories` | Services : titre, description, icône, lien (Instagram) ou message WhatsApp ; carte finale `cta` |
+| `office` | Photo de la boutique (optionnelle, section adresse) |
 | `quote` | Bouton « Prendre rendez-vous » et message WhatsApp pré-rempli |
 | `share` | `canonicalUrl` (optionnel), titre/texte de partage |
 | `social` | Liens sociaux (Instagram renseigné). Ils apparaissent dans les actions rapides |
 | `seo` | Titre et description de la page |
 | `popcard` | Mention « Powered by Popcard » |
 
-**Contraste :** l'or (`accent`) est décoratif. Sur fond clair, le texte d'accent utilise `royal` (bordeaux, contraste AA).
+**Contraste :** `rose` est décoratif. Le texte d'accent utilise `primary` (framboise, contraste AA sur blanc).
 
-### Régénérer les images (couleurs, logo, 3D, photo)
+### Régénérer les images (couleurs, logo, photo)
 
 ```bash
-npm run dev                 # terminal 1
-npm run render:assets       # terminal 2 (utilise Chrome installé)
+npm run render:assets       # utilise Chrome installé
 ```
 
-Produit `public/brand/caftan-poster.webp` (+ 640 px), `og-image.jpg` (aperçu de lien WhatsApp/Instagram avec le caftan 3D) et `apple-touch-icon.png`.
-Mettre aussi à jour `public/favicon.svg` si l'emblème change.
+Produit `og-image.jpg` (aperçu de lien WhatsApp/Instagram) et `apple-touch-icon.png` dans `public/brand/`.
+Mettre aussi à jour `public/favicon.svg` si l'emblème ou les couleurs changent.
 
 ---
 
@@ -119,12 +113,6 @@ Le QR code du site (verso de la carte et « Partager ») pointe vers la même UR
 
 ## 6. Choix techniques
 
-- **Balance 3D procédurale** : socle en laque noire (lathe), colonne et fléau dorés (lathe + tube), plateaux avec rebord réel, chaînes. Matériau `MeshPhysicalMaterial` métallique (metalness 1, clearcoat) éclairé par un environnement studio cuit une fois en PMREM (aucun HDR téléchargé). Le fléau oscille doucement et penche vers le pointeur ; les plateaux restent d'aplomb.
-- **Performance mobile** : le poster (rendu de la même scène) s'affiche instantanément ; WebGL se charge à la première interaction ou après 5 s, puis apparaît en fondu. DPR plafonné à 1,75 sur mobile, abaissé si les FPS chutent ; rendu en pause hors écran.
-- **Repli** : sans WebGL, le poster reste (avec un flottement CSS). Les actions de contact ne dépendent jamais des animations.
-- **Accessibilité** : `prefers-reduced-motion` respecté, carte utilisable au clavier, toasts `aria-live`, modale de partage avec gestion du focus et Échap.
+- **Simple et rapide** : pas de 3D ni de WebGL. Le site s'affiche immédiatement, même sur un téléphone d'entrée de gamme.
+- **Accessibilité** : `prefers-reduced-motion` respecté, toasts `aria-live`, modale de partage avec gestion du focus et Échap.
 - **vCard** : version 3.0 avec les deux numéros, l’adresse et le profil Instagram (photo JPEG si `profile.photoJpeg` est renseigné). Sur iOS, `/contact.vcf` ouvre la fiche native « Ajouter le contact » ; ailleurs, le fichier est téléchargé.
-
-### Route de développement
-
-`/?render=poster` (serveur de dev uniquement, exclue du build) affiche la balance seule sur fond transparent pour `render:assets`.

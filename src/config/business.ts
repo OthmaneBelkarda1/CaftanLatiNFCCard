@@ -33,7 +33,7 @@ export const business: BusinessConfig = {
     firstName: 'Caftan',
     lastName: 'Lati',
     role: 'Location de caftans',
-    // Pas de logo ni de photo : l’emblème caftan doré (BrandMark) sert d’avatar.
+    // Pas de logo ni de photo : l’emblème caftan (BrandMark) sert d’avatar.
   },
 
   contact: {
@@ -52,24 +52,14 @@ export const business: BusinessConfig = {
     mapsUrl: 'https://share.google/3qdzIOJMEhY8DH8vj',
   },
 
-  // Bordeaux & or : velours profond, fils d’or des broderies.
+  // Rose poudré & framboise : doux, lumineux et féminin.
   theme: {
-    midnight: '#100709',
-    navy: '#1E0D13',
-    accent: '#C9A45C',
-    accentLight: '#EFDCAE',
-    pearl: '#F8F2EC',
-    royal: '#8A2B3E',
-    ink: '#1A0C11',
-  },
-
-  hero: {
-    asset: 'caftan',
-    poster: '/brand/caftan-poster.webp',
-    posterSrcSet: '/brand/caftan-poster-640.webp 640w, /brand/caftan-poster.webp 920w',
-    materialColor: '#4A0510',
-    trimColor: '#D4AF6A',
-    labels: ['CAFTAN · 3D', 'RABAT · 360°'],
+    background: '#FFF6F8',
+    soft: '#FCE4EC',
+    primary: '#C2185B',
+    primaryDark: '#9D1249',
+    rose: '#F48FB1',
+    ink: '#3B1F2B',
   },
 
   // Services tirés des stories Instagram. Pas de tarifs affichés (choix du client).

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>%SEO_TITLE%</title>
     <meta name="description" content="%SEO_DESCRIPTION%" />
-    <meta name="theme-color" content="%THEME_MIDNIGHT%" />
+    <meta name="theme-color" content="%THEME_SOFT%" />
     <meta name="color-scheme" content="light" />
     <meta name="format-detection" content="telephone=no" />
     <meta property="og:type" content="profile" />
@@ -20,16 +20,15 @@
     <meta name="apple-mobile-web-app-title" content="%COMPANY%" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
-    <link rel="preload" as="image" href="%HERO_POSTER%" imagesrcset="%HERO_SRCSET%" imagesizes="(min-width: 1024px) 560px, min(100vw, 42svh)" type="image/webp" fetchpriority="high" />
     <style>
-      /* Paint the brand background before CSS/JS arrive — no white flash on NFC open. */
-      html { background: %THEME_MIDNIGHT%; }
+      /* Paint the brand background before CSS/JS arrive — no flash on NFC open. */
+      html { background: %THEME_SOFT%; }
     </style>
   </head>
   <body>
     <div id="root"></div>
     <noscript>
-      <p style="color:#fff;font-family:sans-serif;padding:24px">
+      <p style="color:#3B1F2B;font-family:sans-serif;padding:24px">
         %COMPANY% — activez JavaScript pour afficher la carte de visite digitale.
       </p>
     </noscript>
