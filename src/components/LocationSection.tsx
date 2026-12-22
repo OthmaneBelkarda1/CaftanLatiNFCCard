@@ -28,9 +28,10 @@ function Location() {
   }
 
   return (
-    <section id="adresse" aria-labelledby="adresse-title" className="bg-blush/60 py-16 pb-[max(4rem,calc(env(safe-area-inset-bottom)+3rem))] lg:py-24">
+    <section id="adresse" aria-labelledby="adresse-title" className="pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+2rem))] lg:pb-20">
       <div className="container-x">
-        <Reveal className="mx-auto max-w-xl rounded-[30px] bg-white p-7 text-center shadow-[0_20px_50px_-28px_rgba(157,18,73,0.4)] ring-1 ring-line sm:p-10">
+        <Reveal className="relative mx-auto max-w-xl overflow-hidden rounded-3xl bg-[linear-gradient(180deg,var(--color-blush),#fff_70%)] p-6 text-center ring-1 ring-line sm:p-8">
+          <span aria-hidden className="star-pattern absolute inset-x-0 top-0 h-28 opacity-[0.06] [mask-image:linear-gradient(black,transparent)]" />
           {office && (
             <img
               src={office.src}
@@ -39,53 +40,53 @@ function Location() {
               height={office.height}
               loading="lazy"
               decoding="async"
-              className="mb-7 aspect-[4/3] w-full rounded-2xl object-cover"
+              className="relative mb-5 aspect-[16/10] w-full rounded-2xl object-cover"
             />
           )}
-          <span className="mx-auto grid size-14 place-items-center rounded-full bg-blush text-berry">
-            <MapPin size={24} strokeWidth={1.8} />
-          </span>
-          <p className="eyebrow mt-5 text-berry">Nous trouver</p>
-          {contact.address ? (
-            <h2 id="adresse-title" className="mt-3 font-logo text-[clamp(1.7rem,7vw,2.3rem)] leading-[1.15] font-semibold text-plum text-balance">
-              {contact.address.street}
-              <span className="mt-1 block text-[0.75em] text-muted">
-                {contact.address.city}, {contact.address.country}
-              </span>
-            </h2>
-          ) : (
-            <h2 id="adresse-title" className="mt-3 font-logo text-[clamp(1.7rem,7vw,2.3rem)] leading-[1.15] font-semibold text-plum text-balance">
-              Retrouvez la boutique sur Google Maps
-            </h2>
+          <p className="eyebrow relative flex items-center justify-center gap-1.5 text-berry">
+            <MapPin size={14} strokeWidth={2.2} />
+            Nous trouver
+          </p>
+          <h2 id="adresse-title" className="relative mt-2 font-logo text-[clamp(1.45rem,6vw,2rem)] leading-[1.15] font-semibold text-plum text-balance">
+            {contact.address ? contact.address.street : 'Retrouvez la boutique sur Google Maps'}
+          </h2>
+          {contact.address && (
+            <p className="mt-1 text-[14px] text-muted">
+              {contact.address.city}, {contact.address.country}
+            </p>
           )}
 
-          <div className="mt-7 grid gap-3">
+          <div className={`mt-5 grid gap-2 ${contact.address ? 'grid-cols-[1fr_auto]' : ''}`}>
             <a
               href={directionsLink(business)}
               target="_blank"
               rel="noopener noreferrer"
-              className="pressable flex h-14 items-center justify-center gap-2.5 rounded-2xl bg-[linear-gradient(135deg,var(--color-berry),var(--color-berry-dark))] px-6 font-display text-[15px] font-semibold text-white shadow-[0_12px_28px_-14px_rgba(194,24,91,0.7)] hover:brightness-110"
+              className="pressable flex h-12 items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(135deg,var(--color-berry),var(--color-berry-dark))] px-5 font-display text-[14.5px] font-semibold text-white shadow-[0_12px_28px_-14px_rgba(194,24,91,0.7)] hover:brightness-110"
             >
-              <Navigation size={17} strokeWidth={2} />
-              Obtenir l’itinéraire
+              <Navigation size={16} strokeWidth={2} />
+              Itinéraire
             </a>
             {contact.address && (
               <button
                 type="button"
                 onClick={copy}
-                className="pressable flex h-14 items-center justify-center gap-2.5 rounded-2xl bg-white px-6 text-[15px] font-medium text-plum ring-1 ring-line hover:ring-rose"
+                aria-label="Copier l’adresse"
+                className="pressable flex h-12 items-center justify-center gap-2 rounded-2xl bg-white px-4 text-[14px] font-medium text-plum ring-1 ring-line hover:ring-rose"
               >
                 <Copy size={16} strokeWidth={1.8} className="text-berry" />
-                Copier l’adresse
+                Copier
               </button>
             )}
           </div>
 
-          <ul className="mt-7 space-y-2 border-t border-line pt-6">
+          <ul className="mt-4 flex flex-wrap justify-center gap-2">
             {phones.map((p) => (
               <li key={p.tel}>
-                <a href={telLink(p.tel)} className="inline-flex items-center gap-2 text-[15px] font-medium text-plum hover:text-berry">
-                  <Phone size={15} strokeWidth={2} className="text-berry" />
+                <a
+                  href={telLink(p.tel)}
+                  className="pressable inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[13px] font-medium text-plum ring-1 ring-line hover:text-berry hover:ring-rose"
+                >
+                  <Phone size={13} strokeWidth={2.2} className="text-berry" />
                   {p.display}
                 </a>
               </li>

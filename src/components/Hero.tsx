@@ -11,22 +11,23 @@ export default function Hero({ onShare }: { onShare: () => void }) {
 
   return (
     <header className="relative isolate overflow-hidden bg-[linear-gradient(180deg,var(--color-blush)_0%,var(--color-cream)_100%)]">
-      {/* Two soft, static pink glows */}
+      {/* Decor: faint star pattern fading out, two soft pink glows */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-24 -left-24 size-72 rounded-full bg-rose/30 blur-3xl" />
-        <div className="absolute top-40 -right-28 size-72 rounded-full bg-rose/20 blur-3xl" />
+        <div className="star-pattern absolute inset-0 opacity-[0.07] [mask-image:radial-gradient(ellipse_at_50%_20%,black,transparent_70%)]" />
+        <div className="absolute -top-24 -left-24 size-72 rounded-full bg-rose/35 blur-3xl" />
+        <div className="absolute top-32 -right-28 size-64 rounded-full bg-gold/20 blur-3xl" />
       </div>
 
-      <div className="container-x pt-[max(1.25rem,env(safe-area-inset-top))] pb-12 lg:pb-16">
+      <div className="container-x pt-[max(1rem,env(safe-area-inset-top))] pb-9 lg:pb-14">
         <nav className="flex items-center justify-between" aria-label="En-tête">
           <p className="eyebrow text-berry">{company.eyebrow}</p>
           <button
             type="button"
             onClick={onShare}
             aria-label="Partager la carte"
-            className="pressable grid size-11 place-items-center rounded-full bg-white text-berry shadow-[0_6px_18px_-8px_rgba(194,24,91,0.45)] ring-1 ring-line hover:ring-rose"
+            className="pressable grid size-10 place-items-center rounded-full bg-white text-berry shadow-[0_6px_18px_-8px_rgba(194,24,91,0.45)] ring-1 ring-line hover:ring-rose"
           >
-            <Share2 size={18} strokeWidth={1.9} />
+            <Share2 size={17} strokeWidth={1.9} />
           </button>
         </nav>
 
@@ -34,35 +35,35 @@ export default function Hero({ onShare }: { onShare: () => void }) {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE }}
-          className="mx-auto mt-10 flex max-w-[440px] flex-col items-center text-center lg:mt-14"
+          className="mx-auto mt-5 flex max-w-[420px] flex-col items-center text-center lg:mt-8"
         >
-          {profile.photo ? (
-            <img
-              src={profile.photo}
-              alt=""
-              width={112}
-              height={112}
-              className="size-28 rounded-full object-cover shadow-[0_14px_34px_-14px_rgba(194,24,91,0.55)] ring-4 ring-white"
-            />
-          ) : (
-            <span className="grid size-28 place-items-center rounded-full bg-white shadow-[0_14px_34px_-14px_rgba(194,24,91,0.55)] ring-4 ring-white/70">
-              <BrandMark className="size-20" />
+          {/* Emblem in a Moroccan arch with a gold → pink frame */}
+          <span className="rounded-t-full rounded-b-[22px] bg-[linear-gradient(160deg,var(--color-gold),var(--color-rose)_55%,var(--color-berry))] p-[2px] shadow-[0_16px_34px_-14px_rgba(194,24,91,0.6)]">
+            <span className="grid h-[108px] w-[88px] place-items-center overflow-hidden rounded-t-full rounded-b-[20px] bg-[linear-gradient(180deg,#fff,var(--color-blush))]">
+              {profile.photo ? (
+                <img src={profile.photo} alt="" width={88} height={108} className="h-full w-full object-cover" />
+              ) : (
+                <BrandMark className="mt-3 size-[60px]" />
+              )}
             </span>
-          )}
+          </span>
 
-          <h1 className="mt-6">
-            {profile.honorific && <span className="block font-logo text-[24px] text-berry italic">{profile.honorific}</span>}
-            <span className="block font-logo text-[clamp(2.9rem,14vw,4.25rem)] leading-none font-semibold text-plum">
+          <h1 className="mt-4">
+            {profile.honorific && <span className="block font-logo text-[22px] text-berry italic">{profile.honorific}</span>}
+            <span className="block bg-[linear-gradient(180deg,var(--color-plum)_35%,var(--color-berry))] bg-clip-text pb-1 font-logo text-[clamp(2.6rem,12.5vw,3.75rem)] leading-none font-semibold text-transparent">
               {logo.wordmark.primary}
             </span>
-            <span className="mt-3 block pl-[0.4em] font-display text-[13px] font-semibold tracking-[0.4em] text-berry">
+            <span className="mt-1.5 block pl-[0.4em] font-display text-[11.5px] font-bold tracking-[0.4em] text-berry">
               {logo.wordmark.secondary}
             </span>
           </h1>
+          <span aria-hidden className="ornament mt-3">
+            <span className="size-1.5 rotate-45 bg-gold" />
+          </span>
 
-          <p className="mt-5 max-w-[22rem] text-[15.5px] leading-relaxed text-muted text-balance">{company.slogan}</p>
+          <p className="mt-3 max-w-[20rem] text-[14.5px] leading-relaxed text-muted text-balance">{company.slogan}</p>
 
-          <div className="mt-8 w-full">
+          <div className="mt-6 w-full">
             <ContactActions />
           </div>
         </m.div>
